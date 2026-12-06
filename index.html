@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مۆڵی ئۆنلاین</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f4c3a;--g2:#0a3a2c;--lime:#b6f26b;--bg:#f5f8f2;--ink:#12261e;--mut:#6b7d74;--card:#fff;--soft:#eaf1df}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Kufi Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+main{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+header{position:sticky;top:10px;z-index:20;max-width:1100px;margin:10px auto 18px;background:var(--g);color:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px;width:calc(100% - 28px)}
+.logo{font-weight:800;font-size:1.1rem;white-space:nowrap}
+header input{flex:1;min-width:0;border:0;border-radius:999px;padding:8px 16px;background:#fff}
+.pill{font-size:.78rem;white-space:nowrap}
+.ic{background:#ffffff1f;border:0;color:#fff;border-radius:999px;min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 10px}
+.ic b{background:var(--lime);color:var(--g);border-radius:99px;font-size:.75rem;padding:0 7px}
+.hero{background:var(--g);color:#fff;border-radius:22px;padding:42px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.35;margin-bottom:10px}
+.hero p{opacity:.85;margin-bottom:20px;max-width:34ch}
+.hero .big{font-size:5rem;letter-spacing:-.1em;opacity:.95}
+.btn{background:var(--lime);color:var(--g);border:0;border-radius:12px;padding:10px 22px;font-weight:800;cursor:pointer;display:inline-block}
+.btn.red{background:#fde4e0;color:#b3261e}
+h2{font-size:1.3rem;margin:32px 0 14px}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sc{background:var(--card);border-radius:18px;overflow:hidden;padding-bottom:12px;display:block}
+.sc .ban{height:90px;background:var(--c);display:flex;align-items:flex-end;padding:0 14px;margin-bottom:30px}
+.sc .ban span{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--c);font-weight:800;font-size:1.5rem;display:grid;place-items:center;transform:translateY(28px);border:3px solid #fff}
+.sc b,.sc small{display:block;padding:0 14px}
+.sc small{color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:0;background:#fff;border-radius:99px;padding:6px 16px;cursor:pointer}
+.chips .on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.pc{background:var(--card);border-radius:18px 18px 28px 28px;padding:14px 12px 0;text-align:center;display:flex;flex-direction:column}
+.pc img{width:100%;height:110px;object-fit:contain;margin-bottom:8px}
+.pc h4{font-size:.95rem}
+.pc small{color:var(--mut);display:block;font-size:.78rem}
+.pc small a:hover{text-decoration:underline}
+.price{font-size:1.5rem;font-weight:800;margin:6px 0 10px}
+.price i{font-size:.75rem;font-style:normal;color:var(--mut)}
+.add,.qty{margin:auto -12px 0;height:44px;border:0;background:var(--soft);border-radius:0 0 28px 28px;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:space-around}
+.add{width:calc(100% + 24px)}
+.qty{background:var(--lime);width:calc(100% + 24px);font-weight:800}
+.qty button{border:0;background:none;font-size:1.4rem;cursor:pointer;width:40px}
+.empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:30px;text-align:center;color:var(--mut)}
+.panel{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px}
+.panel h3{margin-bottom:12px}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+form.f input,form.f select,form.f textarea,.dr input,.dr textarea{border:1.5px solid #dbe5d3;border-radius:10px;padding:8px 12px;width:100%;background:#fbfdf9}
+form.f .full{grid-column:1/-1}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2ea}
+.row img{width:44px;height:44px;object-fit:contain}
+.row div{flex:1}
+.row small{color:var(--mut);display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0}
+.sb{border-radius:22px;padding:34px 28px;color:#fff;background:var(--c)}
+.dr{position:fixed;inset:0;z-index:50;pointer-events:none}
+.dr .bk{position:absolute;inset:0;background:#0006;opacity:0;transition:.2s}
+.dr aside{position:absolute;top:0;bottom:0;left:0;width:min(380px,100%);background:#fff;padding:18px;overflow:auto;transform:translateX(-100%);transition:.25s;display:flex;flex-direction:column;gap:8px}
+.dr.open{pointer-events:auto}.dr.open .bk{opacity:1}.dr.open aside{transform:none}
+.dr h3{display:flex;justify-content:space-between}
+.dr h3 button{border:0;background:none;font-size:1.2rem;cursor:pointer}
+.dr form{display:grid;gap:8px;margin-top:auto}
+.dr .btn{width:100%}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g2);color:#fff;padding:10px 20px;border-radius:12px;z-index:99;display:none}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:.85rem}
+@media(max-width:640px){.pill,.hero .big{display:none}.hero{padding:28px 22px}}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== ڕێکخستن: زانیاری Firebase ی خۆت لێرە دابنێ. ئەگەر بەتاڵ بێت، وەک تاقیکردنەوە لە وێبگەڕەکەدا کار دەکات ===== */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+const ADMIN_PASS="admin123";   // پاسوۆردی بەڕێوەبەر (ناوی بەکارهێنەر: admin) - بیگۆڕە!
+const CUR="د.ع";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#eaf1df"/><text x="50" y="62" font-size="40" text-anchor="middle">🛍️</text></svg>');
+
+let fs=null;
+if(FIREBASE_CONFIG.apiKey){firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();}
+const store={
+  async list(c){if(fs){const s=await fs.collection(c).get();return s.docs.map(d=>({id:d.id,...d.data()}));}
+    return JSON.parse(localStorage.getItem("mall_"+c)||"[]");},
+  async add(c,o){if(fs){await fs.collection(c).add(o);return;}
+    const a=await this.list(c);a.push({...o,id:"i"+Date.now()+Math.random().toString(36).slice(2,6)});
+    localStorage.setItem("mall_"+c,JSON.stringify(a));},
+  async del(c,id){if(fs){await fs.collection(c).doc(id).delete();return;}
+    localStorage.setItem("mall_"+c,JSON.stringify((await this.list(c)).filter(x=>x.id!==id)));}
+};
+
+let shops=[],prods=[],orders=[],CATS=["هەموو"],cat="هەموو",q="",open=false;
+let cart=JSON.parse(localStorage.getItem("mall_cart")||"{}");
+let sess=JSON.parse(sessionStorage.getItem("mall_s")||"null");
+
+async function load(){
+  [shops,prods]=await Promise.all([store.list("shops"),store.list("products")]);
+  if(sess?.role==="owner")orders=(await store.list("orders")).filter(o=>o.shopId===sess.shopId).sort((a,b)=>b.t-a.t);
+  render();
+}
+const saveCart=()=>localStorage.setItem("mall_cart",JSON.stringify(cart));
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const fmt=n=>Number(n).toLocaleString("en-US");
+const empty=t=>`<div class="empty">${t}</div>`;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200);}
+function setQ(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];saveCart();render();}
+function toggleCart(v){open=v;render();}
+function setCat(i){cat=CATS[i];render();}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"});}
+
+function header(){
+  return `<header><a class="logo" href="#/">🛍️ مۆڵی من</a>
+  <input id="q" placeholder="بگەڕێ بۆ کاڵا یان دوکان..." value="${esc(q)}" oninput="q=this.value;location.hash.length>2?location.hash='#/':render(true)">
+  <span class="pill">⚡ داواکاری بە خێرایی</span>
+  <a class="ic" href="${sess?'#/'+sess.role:'#/login'}" title="چوونە ژوورەوە">${sess?'⚙️':'👤'}</a>
+  <button class="ic" onclick="toggleCart(true)" aria-label="سەبەتە">🛒<b>${count()}</b></button></header>`;
+}
+function card(p){
+  const s=shops.find(x=>x.id===p.shopId),n=cart[p.id]||0;
+  return `<div class="pc"><img src="${esc(p.img||PH)}" alt=""><h4>${esc(p.name)}</h4>
+  <small><a href="#/shop/${esc(p.shopId)}">${esc(s?.name||"")}</a></small><small>${esc(p.unit||"")}</small>
+  <div class="price">${fmt(p.price)} <i>${CUR}</i></div>
+  ${n?`<div class="qty"><button onclick="setQ('${p.id}',-1)">−</button><span>${n}</span><button onclick="setQ('${p.id}',1)">+</button></div>`
+  :`<button class="add" onclick="setQ('${p.id}',1)" aria-label="زیادکردن">+</button>`}</div>`;
+}
+function shopCard(s){
+  return `<a class="sc" href="#/shop/${esc(s.id)}" style="--c:${esc(s.color||'#f97316')}"><div class="ban"><span>${esc((s.name||"?")[0])}</span></div>
+  <b>${esc(s.name)}</b><small>${prods.filter(p=>p.shopId===s.id).length} کاڵا</small></a>`;
+}
+const match=p=>!q||(p.name+" "+(shops.find(s=>s.id===p.shopId)?.name||"")).includes(q);
+
+function home(){
+  CATS=["هەموو",...new Set(prods.map(p=>p.cat).filter(Boolean))];
+  const list=prods.filter(p=>(cat==="هەموو"||p.cat===cat)&&match(p));
+  const ss=shops.filter(s=>!q||s.name.includes(q));
+  return `<section class="hero"><div><h1>هەموو دوکانەکان<br>لە یەک شوێن</h1><p>لە چەندین دوکانەوە کاڵا هەڵبژێرە و بە یەک سەبەتە داوا بکە.</p><button class="btn" onclick="go('shops')">دوکانەکان ببینە</button></div><div class="big">🛒🥬</div></section>
+  <h2 id="shops">دوکانەکان</h2><div class="shops">${ss.map(shopCard).join("")||empty("هێشتا هیچ دوکانێک زیاد نەکراوە")}</div>
+  <h2>کاڵاکان</h2><div class="chips">${CATS.map((c,i)=>`<button class="${c===cat?'on':''}" onclick="setCat(${i})">${esc(c)}</button>`).join("")}</div>
+  <div class="grid">${list.map(card).join("")||empty("هیچ کاڵایەک نەدۆزرایەوە")}</div>`;
+}
+function shopPage(id){
+  const s=shops.find(x=>x.id===id);if(!s)return empty("ئەم دوکانە نەدۆزرایەوە");
+  const list=prods.filter(p=>p.shopId===id&&match(p));
+  return `<div class="sb" style="--c:${esc(s.color||'#f97316')}"><h1>${esc(s.name)}</h1>${s.phone?`<p>📞 ${esc(s.phone)}</p>`:""}</div>
+  <h2>کاڵاکانی ${esc(s.name)}</h2><div class="grid">${list.map(card).join("")||empty("ئەم دوکانە هێشتا کاڵای نییە")}</div>`;
+}
+function loginPage(){
+  return `<div class="panel" style="max-width:380px;margin:30px auto"><h3>چوونە ژوورەوە</h3>
+  <form class="f" onsubmit="login(event)"><input name="u" placeholder="ناوی بەکارهێنەر" required class="full"><input name="p" type="password" placeholder="پاسوۆرد" required class="full"><button class="btn full">چوونە ژوورەوە</button></form>
+  <p style="color:var(--mut);font-size:.85rem;margin-top:10px">خاوەن دوکان: ئەو زانیارییانە بەکاربهێنە کە بەڕێوەبەر پێی داویت.</p></div>`;
+}
+function adminPage(){
+  return `<div class="top"><h2>بەڕێوەبردنی مۆڵ</h2><button class="btn red" onclick="logout()">دەرچوون</button></div>
+  <div class="panel"><h3>دروستکردنی دوکانی نوێ</h3><form class="f" onsubmit="addShop(event)">
+  <input name="name" placeholder="ناوی دوکان" required><input name="phone" placeholder="ژمارەی مۆبایل">
+  <input name="owner" placeholder="ناوی بەکارهێنەری خاوەن دوکان" required><input name="pass" placeholder="پاسوۆردی خاوەن دوکان" required>
+  <input name="color" type="color" value="#f97316" title="ڕەنگی دوکان"><button class="btn">دروستکردن</button></form></div>
+  <div class="panel"><h3>دوکانەکان (${shops.length})</h3>${shops.map(s=>`<div class="row"><div><b>${esc(s.name)}</b><small>بەکارهێنەر: ${esc(s.owner)} — پاسوۆرد: ${esc(s.pass)}</small></div>
+  <a class="btn" href="#/shop/${esc(s.id)}">بینین</a><button class="btn red" onclick="delShop('${s.id}')">سڕینەوە</button></div>`).join("")||empty("هێشتا دوکان نییە")}</div>`;
+}
+function ownerPage(){
+  const s=shops.find(x=>x.id===sess.shopId);if(!s)return empty("ئەم دوکانە سڕاوەتەوە");
+  const mine=prods.filter(p=>p.shopId===s.id);
+  return `<div class="top"><h2>دوکانی ${esc(s.name)}</h2><button class="btn red" onclick="logout()">دەرچوون</button></div>
+  <div class="panel"><h3>زیادکردنی کاڵا</h3><form class="f" onsubmit="addProd(event)">
+  <input name="name" placeholder="ناوی کاڵا" required><input name="price" type="number" min="0" placeholder="نرخ (${CUR})" required>
+  <input name="unit" placeholder="بڕ، وەک: 500 گم یان دانە"><input name="cat" placeholder="بەش، وەک: میوە" list="cl">
+  <datalist id="cl">${CATS.slice(1).map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  <input name="img" type="file" accept="image/*" class="full"><button class="btn full">زیادکردن</button></form></div>
+  <div class="panel"><h3>کاڵاکانم (${mine.length})</h3>${mine.map(p=>`<div class="row"><img src="${esc(p.img||PH)}" alt=""><div><b>${esc(p.name)}</b><small>${fmt(p.price)} ${CUR} — ${esc(p.cat||"")}</small></div>
+  <button class="btn red" onclick="delProd('${p.id}')">سڕینەوە</button></div>`).join("")||empty("هێشتا کاڵات زیاد نەکردووە")}</div>
+  <div class="panel"><h3>داواکارییەکان (${orders.length})</h3>${orders.map(o=>`<div class="row"><div><b>${esc(o.name)}</b> — ${esc(o.phone)}<small>${esc(o.addr)}</small>
+  <small>${o.items.map(i=>esc(i.n)+" × "+i.q).join("، ")}</small></div><b>${fmt(o.total)} ${CUR}</b></div>`).join("")||empty("هێشتا داواکاری نییە")}</div>`;
+}
+function cartHTML(){
+  const items=Object.entries(cart).map(([id,n])=>({p:prods.find(x=>x.id===id),n})).filter(x=>x.p);
+  const total=items.reduce((a,x)=>a+x.p.price*x.n,0);
+  return `<div class="dr ${open?'open':''}"><div class="bk" onclick="toggleCart(false)"></div><aside><h3>سەبەتە <button onclick="toggleCart(false)" aria-label="داخستن">✕</button></h3>
+  ${items.map(({p,n})=>`<div class="row"><img src="${esc(p.img||PH)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(shops.find(s=>s.id===p.shopId)?.name||"")} — ${fmt(p.price*n)} ${CUR}</small></div>
+  <div class="chips" style="margin:0"><button onclick="setQ('${p.id}',-1)">−</button><button>${n}</button><button onclick="setQ('${p.id}',1)">+</button></div></div>`).join("")||empty("سەبەتەکەت بەتاڵە")}
+  ${items.length?`<form onsubmit="order(event)"><input name="name" placeholder="ناوت" required><input name="phone" placeholder="ژمارەی مۆبایل" required><textarea name="addr" placeholder="ناونیشان" required></textarea>
+  <button class="btn">ناردنی داواکاری — ${fmt(total)} ${CUR}</button></form>`:""}</aside></div>`;
+}
+
+function render(keep){
+  const y=scrollY,r=location.hash.slice(2).split("/");let v;
+  if(r[0]==="shop")v=shopPage(r[1]);
+  else if(r[0]==="login")v=loginPage();
+  else if(r[0]==="admin")v=sess?.role==="admin"?adminPage():loginPage();
+  else if(r[0]==="owner")v=sess?.role==="owner"?ownerPage():loginPage();
+  else v=home();
+  $("#app").innerHTML=header()+`<main>${v}</main><footer>مۆڵی ئۆنلاین</footer>`+cartHTML();
+  if(keep){const e=$("#q");e.focus();e.setSelectionRange(1e4,1e4);}
+  scrollTo(0,y);
+}
+addEventListener("hashchange",()=>{render(document.activeElement?.id==="q");scrollTo(0,0);});
+
+function login(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  if(f.u==="admin"&&f.p===ADMIN_PASS)sess={role:"admin"};
+  else{const s=shops.find(x=>x.owner===f.u&&x.pass===f.p);if(!s)return toast("ناو یان پاسوۆرد هەڵەیە");sess={role:"owner",shopId:s.id};}
+  sessionStorage.setItem("mall_s",JSON.stringify(sess));location.hash="#/"+sess.role;load();
+}
+function logout(){sess=null;sessionStorage.removeItem("mall_s");location.hash="#/";render();}
+async function addShop(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  if(f.owner==="admin"||shops.some(s=>s.owner===f.owner))return toast("ئەم ناوی بەکارهێنەرە بەکارهاتووە");
+  await store.add("shops",f);toast("دوکان دروستکرا");load();
+}
+function resize(f){return new Promise(r=>{if(!f||!f.size)return r("");const i=new Image();i.onload=()=>{
+  const k=Math.min(1,400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;
+  c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.8));};i.src=URL.createObjectURL(f);});}
+async function addProd(e){
+  e.preventDefault();const fd=new FormData(e.target),f=Object.fromEntries(fd);
+  f.img=await resize(fd.get("img"));f.price=+f.price;f.shopId=sess.shopId;
+  await store.add("products",f);toast("کاڵا زیادکرا");load();
+}
+async function delProd(id){if(!confirm("دڵنیایت؟"))return;await store.del("products",id);delete cart[id];saveCart();load();}
+async function delShop(id){
+  if(!confirm("دوکان و هەموو کاڵاکانی دەسڕێنەوە. دڵنیایت؟"))return;
+  for(const p of prods.filter(p=>p.shopId===id)){await store.del("products",p.id);delete cart[p.id];}
+  saveCart();await store.del("shops",id);load();
+}
+async function order(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),by={};
+  for(const [id,n] of Object.entries(cart)){const p=prods.find(x=>x.id===id);if(p)(by[p.shopId]??=[]).push({n:p.name,q:n,price:p.price});}
+  for(const [shopId,items] of Object.entries(by))
+    await store.add("orders",{...f,shopId,items,total:items.reduce((a,i)=>a+i.price*i.q,0),t:Date.now()});
+  cart={};saveCart();open=false;toast("داواکارییەکەت نێردرا");load();
+}
+render();load();
+</script>
+</body>
+</html>
